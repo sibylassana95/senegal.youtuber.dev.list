@@ -1,166 +1,260 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Senegalese Dev YouTube Channels</title>
-    <link href="./style.css" rel="stylesheet" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    <title>SenDevTube — Senegalese Dev &amp; Tech YouTube Channels</title>
+    <meta
+      name="description"
+      content="A curated directory of YouTube channels from Senegal dedicated to software development and technology."
     />
-  </head>
-  <body
-    class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 min-h-screen dark:text-white transition-colors duration-200"
-  >
-    <nav
-      class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-200"
-    >
-      <div class="container mx-auto px-4 py-4">
-        <div class="flex justify-between items-center">
-          <a href="">
-            <div class="flex items-center space-x-2">
-              <img
-                src="https://raw.githubusercontent.com/GalsenDev221/made.in.senegal/master/assets/badge.svg"
-                alt="Made in Senegal"
-                class="h-8"
-              />
-              <span class="font-bold text-xl text-gray-800 dark:text-white"
-                >SenDevTube</span
-              >
-            </div>
-          </a>
-          <div class="flex items-center space-x-4">
-            <button
-              id="themeToggle"
-              class="w-10 h-10 p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-green-500"
-              aria-label="Toggle theme"
-            >
-              <i
-                id="moonIcon"
-                class="fas fa-moon text-gray-600 dark:text-gray-300 text-lg"
-              ></i>
-              <i
-                id="sunIcon"
-                class="fas fa-sun text-yellow-500 hidden text-lg"
-              ></i>
-            </button>
-            <a
-              href="https://github.com/daoodaba975/senegal-YouTuber-Dev-List"
-              class="bg-gray-900 dark:bg-gray-700 text-white px-4 py-2 rounded-lg hover:bg-gray-800 dark:hover:bg-gray-600 transition-colors duration-200 flex items-center space-x-2"
-            >
-              <i class="fab fa-github"></i>
-              <span class="hidden sm:inline">GitHub</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </nav>
+    <meta property="og:title" content="SenDevTube — Senegalese Dev & Tech YouTube Channels" />
+    <meta
+      property="og:description"
+      content="Discover the YouTube channels building Senegal's tech scene."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0c0d0b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300853F'/%3E%3Cpath d='M16 7l2.6 6.1 6.6.5-5 4.3 1.6 6.4L16 20.9l-5.8 3.4 1.6-6.4-5-4.3 6.6-.5z' fill='%23FDEF42'/%3E%3C/svg%3E"
+    />
 
-    <header
-      class="bg-gradient-to-r from-green-600 to-green-500 dark:from-green-700 dark:to-green-600 text-white py-16 transition-colors duration-200"
+    <!-- Apply the saved theme before first paint (avoids a flash). Dark is the default. -->
+    <script>
+      try {
+        if (localStorage.getItem("theme-preference") === "light") {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (_) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./style.css" rel="stylesheet" />
+  </head>
+
+  <body class="grain min-h-screen transition-colors duration-300">
+    <a
+      href="#directory"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+      >Skip to directory</a
     >
-      <div class="container mx-auto px-4">
-        <h1
-          class="text-4xl md:text-5xl font-bold text-center mb-6 animate-fade-in"
-        >
-          Senegalese Dev YouTube Channels 📺
-        </h1>
-        <p class="text-center text-lg md:text-xl opacity-90 max-w-2xl mx-auto">
-          Discover a carefully curated collection of YouTube channels dedicated
-          to development and technology in Senegal.
-        </p>
-      </div>
+
+    <div class="tricolor h-1 w-full"></div>
+
+    <!-- Navigation -->
+    <header
+      class="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-xl"
+    >
+      <nav class="mx-auto flex max-w-page items-center justify-between px-5 py-4 sm:px-8">
+        <a href="./" class="flex items-center gap-3" aria-label="SenDevTube home">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00853F]"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="#FDEF42">
+              <path d="M12 3.5l2.4 5.6 6.1.5-4.6 4 1.4 5.9L12 16.4l-5.3 3.1 1.4-5.9-4.6-4 6.1-.5z" />
+            </svg>
+          </span>
+          <span class="font-display text-xl font-semibold tracking-tight">
+            SenDev<span class="italic text-accent">Tube</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#directory" class="hidden px-3 text-sm text-muted transition-colors hover:text-fg md:inline">Directory</a>
+          <a href="#contribute" class="hidden px-3 text-sm text-muted transition-colors hover:text-fg md:inline">Contribute</a>
+
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to light theme">
+            <!-- sun: shown in dark mode -->
+            <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+            <!-- moon: shown in light mode -->
+            <svg class="block h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+            </svg>
+          </button>
+
+          <a
+            href="https://github.com/daoodaba975/senegal-YouTuber-Dev-List"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            aria-label="Star the project on GitHub"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z" />
+            </svg>
+            <span class="hidden sm:inline">Star on GitHub</span>
+          </a>
+        </div>
+      </nav>
     </header>
 
-    <main class="container mx-auto px-4 py-12">
-      <div class="relative mb-12">
-        <div
-          class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
-        >
-          <i class="fas fa-search text-gray-400"></i>
+    <main>
+      <!-- Hero -->
+      <section class="relative overflow-hidden border-b border-line/70">
+        <div class="hero-glow absolute inset-0" aria-hidden="true"></div>
+        <div class="grid-lines absolute inset-0" aria-hidden="true"></div>
+
+        <div class="relative mx-auto grid max-w-page gap-14 px-5 pb-20 pt-16 sm:px-8 md:pt-24 lg:grid-cols-12 lg:gap-8 lg:pb-28">
+          <div class="lg:col-span-8">
+            <p class="eyebrow rise flex items-center gap-3">
+              <span class="tricolor inline-block h-[2px] w-8"></span>
+              Community directory · Made in Senegal
+            </p>
+            <h1
+              class="rise mt-8 font-display text-[clamp(2.75rem,7vw,5.75rem)] font-medium leading-[0.95] tracking-[-0.035em]"
+              style="animation-delay: 80ms"
+            >
+              The Senegalese tech scene,
+              <em class="font-normal italic text-accent">on&nbsp;YouTube.</em>
+            </h1>
+            <p
+              class="rise mt-8 max-w-xl text-lg leading-relaxed text-muted"
+              style="animation-delay: 160ms"
+            >
+              A carefully curated collection of channels teaching code, design
+              and technology — made by and for the Senegalese community.
+            </p>
+            <div class="rise mt-10 flex flex-wrap items-center gap-3" style="animation-delay: 240ms">
+              <a href="#directory" class="btn-primary">
+                Browse channels
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7" /></svg>
+              </a>
+              <a href="#contribute" class="btn-ghost">Suggest a channel</a>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <dl class="rise grid grid-cols-3 gap-px self-end overflow-hidden rounded-2xl border border-line bg-line lg:col-span-4 lg:grid-cols-1" style="animation-delay: 320ms">
+            <div class="bg-surface/90 p-5 backdrop-blur sm:p-6">
+              <dt class="eyebrow">Channels</dt>
+              <dd class="mt-2 font-display text-4xl font-medium tracking-tight sm:text-5xl" data-stat="total">—</dd>
+            </div>
+            <div class="bg-surface/90 p-5 backdrop-blur sm:p-6">
+              <dt class="eyebrow">Development</dt>
+              <dd class="mt-2 font-display text-4xl font-medium tracking-tight sm:text-5xl" data-stat="dev">—</dd>
+            </div>
+            <div class="bg-surface/90 p-5 backdrop-blur sm:p-6">
+              <dt class="eyebrow">Other tech</dt>
+              <dd class="mt-2 font-display text-4xl font-medium tracking-tight sm:text-5xl" data-stat="others">—</dd>
+            </div>
+          </dl>
         </div>
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Search for a channel..."
-          class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-green-500 focus:border-transparent shadow-sm transition-all duration-200"
-        />
-      </div>
+      </section>
 
-      <div class="grid grid-cols-1 gap-8">
-        <section
-          class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
-        >
-          <div
-            class="bg-gradient-to-r from-green-600 to-green-500 dark:from-green-700 dark:to-green-600 px-6 py-4"
-          >
-            <h2
-              class="text-2xl font-bold text-white flex items-center space-x-2"
-            >
-              <i class="fas fa-code"></i>
-              <span>Development Channels</span>
+      <!-- Directory -->
+      <section id="directory" class="mx-auto max-w-page scroll-mt-20 px-5 py-20 sm:px-8">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="eyebrow">№ 01 — Directory</p>
+            <h2 class="mt-3 font-display text-4xl font-medium tracking-tight sm:text-5xl">
+              Find your next <em class="italic text-accent">teacher</em>.
             </h2>
           </div>
-          <div id="devChannels" class="p-6"></div>
-        </section>
+          <p id="resultCount" class="font-mono text-sm text-muted" aria-live="polite"></p>
+        </div>
 
-        <section
-          class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
-        >
-          <div
-            class="bg-gradient-to-r from-blue-600 to-blue-500 dark:from-blue-700 dark:to-blue-600 px-6 py-4"
-          >
-            <h2
-              class="text-2xl font-bold text-white flex items-center space-x-2"
-            >
-              <i class="fas fa-laptop-code"></i>
-              <span>Other Tech Channels</span>
-            </h2>
+        <!-- Toolbar -->
+        <div class="sticky top-[73px] z-40 -mx-5 mt-10 border-y border-line/70 bg-bg/85 px-5 py-3 backdrop-blur-xl sm:-mx-8 sm:px-8">
+          <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div role="tablist" aria-label="Filter by category" class="flex gap-1 overflow-x-auto" id="filterTabs">
+              <button role="tab" class="tab" data-filter="all" aria-selected="true">All <span class="count" data-count="all"></span></button>
+              <button role="tab" class="tab" data-filter="dev" aria-selected="false">Development <span class="count" data-count="dev"></span></button>
+              <button role="tab" class="tab" data-filter="others" aria-selected="false">Other tech <span class="count" data-count="others"></span></button>
+            </div>
+
+            <label class="relative block md:w-80">
+              <span class="sr-only">Search channels</span>
+              <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                autocomplete="off"
+                placeholder="Search a channel…"
+                class="w-full rounded-full border border-line bg-surface py-2.5 pl-11 pr-12 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none focus:ring-0 [&::-webkit-search-cancel-button]:hidden"
+              />
+              <kbd class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-line px-1.5 py-0.5 font-mono text-[11px] text-muted">/</kbd>
+            </label>
           </div>
-          <div id="otherChannels" class="p-6"></div>
-        </section>
-      </div>
+        </div>
+
+        <div id="channelGrid" class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+        <div id="emptyState" class="mt-10 hidden rounded-2xl border border-dashed border-line px-6 py-16 text-center">
+          <p class="font-display text-2xl italic">No channel matches “<span id="emptyQuery"></span>”.</p>
+          <p class="mt-3 text-muted">Know one that should be here? <a href="#contribute" class="text-accent underline-offset-4 hover:underline">Add it to the list</a>.</p>
+        </div>
+
+        <div class="mt-12 flex justify-center">
+          <button id="loadMore" type="button" class="btn-ghost hidden">
+            Load more <span id="loadMoreCount" class="font-mono text-xs text-muted"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Contribute -->
+      <section id="contribute" class="scroll-mt-20 border-t border-line/70">
+        <div class="mx-auto grid max-w-page gap-10 px-5 py-20 sm:px-8 md:grid-cols-12 md:py-28">
+          <div class="md:col-span-7">
+            <p class="eyebrow">№ 02 — Contribute</p>
+            <h2 class="mt-3 font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
+              Missing a channel? <em class="italic text-accent">Add it.</em>
+            </h2>
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+              This list is open source and grows thanks to the community. Open a
+              pull request on GitHub with the channel name and its link.
+            </p>
+          </div>
+          <div class="flex flex-col justify-end gap-3 md:col-span-5 md:items-end">
+            <a
+              href="https://github.com/daoodaba975/senegal-YouTuber-Dev-List/blob/master/CONTRIBUTING.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary justify-center px-7 py-3.5 text-base"
+            >
+              Read the contributing guide
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
+            </a>
+            <a
+              href="https://github.com/daoodaba975/senegal-YouTuber-Dev-List"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ghost justify-center px-7 py-3.5 text-base"
+            >View the repository</a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer
-      class="bg-gray-900 dark:bg-gray-950 text-white py-12 mt-16 transition-colors duration-200"
-    >
-      <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div>
-            <h3 class="text-xl font-bold mb-4">About</h3>
-            <p class="text-gray-400">
-              An initiative to promote and centralize tech learning resources
-              created by the Senegalese community.
-            </p>
-          </div>
-          <div>
-            <h3 class="text-xl font-bold mb-4">Contribute</h3>
-            <p class="text-gray-400">
-              Know a channel that should be listed? Feel free to contribute on
-              GitHub!
-            </p>
-          </div>
+    <footer class="border-t border-line/70">
+      <div class="mx-auto flex max-w-page flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-4">
+          <img
+            src="https://raw.githubusercontent.com/GalsenDev221/made.in.senegal/master/assets/badge.svg"
+            alt="Made in Senegal"
+            class="h-7"
+            loading="lazy"
+          />
+          <p class="text-sm text-muted">An initiative to centralise tech learning resources from the Senegalese community.</p>
         </div>
-        <div class="border-t border-gray-800 pt-8 text-center">
-          <p class="text-gray-400">
-            Made with ❤️ for the Senegalese Tech Community
-          </p>
-          <div class="mt-4 space-x-4">
-            <a
-              href="https://github.com/daoodaba975/sn.youtuber.dev.list"
-              target="_blank"
-              class="text-gray-400 hover:text-white transition-colors duration-200"
-            >
-              <i class="fab fa-github text-2xl"></i>
-            </a>
-          </div>
-        </div>
+        <p class="font-mono text-xs text-muted">
+          © <span id="year"></span> SenDevTube · Open source
+        </p>
       </div>
+      <div class="tricolor h-1 w-full"></div>
     </footer>
 
     <script type="module" src="./js/main.js"></script>
-    <script type="module" src="./js/utils/search.js"></script>
   </body>
 </html>

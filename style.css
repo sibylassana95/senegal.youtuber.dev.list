@@ -2,53 +2,181 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+/* ------------------------------------------------------------------ */
+/* Design tokens (RGB triplets so Tailwind can apply alpha)            */
+/* Palette: warm paper / ink + the three colours of the Senegal flag.  */
+/* ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    --bg: 244 241 234;
+    --surface: 252 250 245;
+    --fg: 22 22 17;
+    --muted: 104 100 91;
+    --line: 221 215 203;
+    --accent: 0 133 63; /* Senegal green #00853F */
+    --sun: 196 150 0; /* flag yellow, darkened for contrast on paper */
+    --flame: 210 28 36; /* flag red */
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 12 13 11;
+    --surface: 20 21 18;
+    --fg: 237 233 224;
+    --muted: 146 142 132;
+    --line: 42 43 38;
+    --accent: 46 196 116;
+    --sun: 253 239 66; /* flag yellow #FDEF42 */
+    --flame: 240 74 78;
+    color-scheme: dark;
+  }
+
+  html {
+    @apply bg-bg text-fg antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  body {
+    @apply font-sans;
+  }
+
+  ::selection {
+    @apply bg-accent text-bg;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
 }
 
-.animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
+@layer components {
+  /* Thin tricolour rule used as a signature accent */
+  .tricolor {
+    background: linear-gradient(
+      90deg,
+      rgb(0 133 63) 0 33.33%,
+      rgb(253 239 66) 33.33% 66.66%,
+      rgb(227 27 35) 66.66% 100%
+    );
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-fg text-bg hover:bg-accent hover:text-bg;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-fg hover:border-fg;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-fg transition-colors duration-200 hover:border-fg;
+  }
+
+  /* Filter tabs */
+  .tab {
+    @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm text-muted transition-colors duration-200 hover:text-fg;
+  }
+  .tab[aria-selected="true"] {
+    @apply bg-fg text-bg;
+  }
+  .tab .count {
+    @apply font-mono text-[11px] opacity-70;
+  }
+
+  /* Channel card */
+  .card {
+    @apply relative flex min-h-[196px] flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-all duration-300;
+  }
+  .card::after {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 transition-transform duration-500;
+    background: linear-gradient(
+      90deg,
+      rgb(0 133 63) 0 33.33%,
+      rgb(253 239 66) 33.33% 66.66%,
+      rgb(227 27 35) 66.66% 100%
+    );
+  }
+  .card:hover {
+    @apply -translate-y-1 border-fg/30;
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
+  }
+  .card:hover::after {
+    @apply scale-x-100;
+  }
+  .card:hover .card-arrow {
+    @apply translate-x-0.5 -translate-y-0.5 bg-fg text-bg;
+  }
+
+  .avatar {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-display text-lg font-semibold tracking-tight;
+  }
+
+  mark {
+    @apply rounded-sm bg-sun/30 px-0.5 text-fg;
+  }
 }
 
-.channel-link {
-    @apply flex items-center space-x-3 p-4 rounded-lg hover:bg-gray-50 transition-all duration-200 border border-transparent hover:border-gray-200;
+/* ------------------------------------------------------------------ */
+/* Atmosphere: grain + soft glow                                       */
+/* ------------------------------------------------------------------ */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.channel-link::before {
-    content: '';
-    @apply w-2 h-2 bg-gray-300 rounded-full transition-all duration-200;
+.hero-glow {
+  background:
+    radial-gradient(40rem 24rem at 85% 10%, rgb(var(--accent) / 0.16), transparent 70%),
+    radial-gradient(30rem 20rem at 10% 90%, rgb(var(--sun) / 0.08), transparent 70%);
 }
 
-.channel-link:hover::before {
-    @apply bg-green-500;
+.grid-lines {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.6) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 70% 30%, black 10%, transparent 70%);
 }
 
-.channel-link:hover {
-    @apply shadow-sm transform translate-x-1;
-}
-
-#searchInput::placeholder {
-    @apply text-gray-400;
-}
-
-.section-card {
-    @apply bg-white rounded-xl shadow-lg overflow-hidden;
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
     transform: translateY(0);
-    transition: all 0.3s ease;
+  }
 }
 
-.section-card:hover {
-    transform: translateY(-5px);
-    @apply shadow-xl;
+.rise {
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
-#themeToggle {
-    @apply touch-manipulation;
-}
-
-@media (hover: none) {
-    #themeToggle:active {
-        @apply bg-gray-200 dark:bg-gray-600;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .rise {
+    opacity: 1;
+  }
 }
